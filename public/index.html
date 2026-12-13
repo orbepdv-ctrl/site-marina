@@ -15,20 +15,20 @@
 :root[data-theme=dark]{--bg:#1d1819;--card:#2a2324;--ink:#f1e9e6;--mute:#b9aaa8;--rose:#d19aa0;--line:#403637}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Poppins,system-ui,sans-serif;min-height:100vh;background-image:radial-gradient(900px 500px at 85% -5%,rgba(166,106,110,.10),transparent),radial-gradient(700px 500px at -10% 40%,rgba(166,106,110,.07),transparent)}
-body:after{content:"";position:fixed;right:-120px;bottom:-60px;width:520px;height:425px;background:url(/img/wm.webp) no-repeat center/contain;opacity:.2;pointer-events:none;z-index:0}
+body:after{content:"";position:fixed;right:-120px;bottom:-60px;width:520px;height:425px;background:url(/img/wm.webp) no-repeat center/contain;opacity:.12;pointer-events:none;z-index:0}
 main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:22px 16px 80px}
-h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:400;margin:0}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:400;margin:0;text-wrap:balance}p{text-wrap:pretty}
 .logo{display:block;margin:6px auto 4px;width:min(300px,70%);height:auto}.sub{text-align:center;color:var(--mute);margin:0 0 26px;font-weight:300}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px;align-items:start}
-.card{background:var(--card);box-shadow:0 8px 28px rgba(60,30,30,.10)}
+.card{background:var(--card);box-shadow:0 8px 28px rgba(60,30,30,.10);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;position:relative}
 .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
 .ph{position:relative;overflow:hidden;aspect-ratio:4/3;flex:0 0 100%;scroll-snap-align:center;background:var(--line)}
 .ph img{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none}
 .cb{padding:16px 18px 20px;text-align:center}
 .tag{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}.num{color:var(--rose);font-family:Lora;font-style:italic}
-.cb h2{font-size:26px;letter-spacing:.06em;text-transform:uppercase;margin:2px 0 6px}.de{color:var(--mute);font-weight:300;font-size:13.5px;margin:0 0 12px}
+.cb h2{font-size:clamp(24px,6.4vw,28px);letter-spacing:.06em;text-transform:uppercase;margin:2px 0 6px}.de{color:var(--mute);font-weight:300;font-size:13.5px;margin:0 0 12px}
 .pr{display:flex;gap:8px;justify-content:center;margin-bottom:14px}.pr div{border:1.3px solid var(--ink);padding:6px 10px;min-width:100px}.pr b{font:500 19px Lora;display:block}.pr span{font-size:9.5px;letter-spacing:.25em;text-transform:uppercase}
-.hero{position:relative;max-width:540px;margin:0 auto 34px;padding-bottom:175px}.hero h1{font-size:clamp(24px,7vw,36px);text-transform:uppercase;letter-spacing:.04em;text-align:center;margin:0 0 18px}
+.hero{position:relative;max-width:540px;margin:0 auto 26px;padding-bottom:175px}.hero h1{font-size:clamp(26px,7.6vw,40px);text-transform:uppercase;letter-spacing:.04em;text-align:center;margin:0 0 18px}
 .hb{width:70%;margin-left:26%;background:#4a4648;box-shadow:0 10px 30px rgba(60,30,30,.2)}.hs{position:absolute;left:0;top:26%;width:32%;box-shadow:0 10px 30px rgba(60,30,30,.2)}
 .hc{position:absolute;right:0;bottom:84px;width:66%;background:var(--card);padding:16px 18px;font-size:13px;line-height:1.55;font-weight:300;box-shadow:0 10px 30px rgba(60,30,30,.15)}
 .tg{position:absolute;left:0;right:0;bottom:0;text-align:center;font:400 clamp(17px,4.4vw,23px)/1.3 Lora,serif;padding:0 8px}
@@ -74,6 +74,30 @@ a{color:var(--rose)}
 .cl{display:flex;gap:10px;align-items:center;background:var(--card);padding:12px 14px;margin-bottom:8px;cursor:pointer;width:100%;border:0;text-align:left;color:var(--ink);font:400 14px Poppins;letter-spacing:0;text-transform:none}
 .cl .d{display:flex;gap:3px}.cl .d i{width:10px;height:10px;border-radius:50%;border:1px solid var(--rose)}.cl .d i.on{background:var(--rose)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.hist{font-size:13px;border-top:1px solid var(--line);padding:7px 0}.hist s{color:var(--mute)}
+
+/* ===== upgrade visual ===== */
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:12px;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--rose);margin:0 0 8px}
+.eyebrow:before,.eyebrow:after{content:"";height:1px;width:34px;background:currentColor;opacity:.45}
+.sec{margin-top:76px}.sec>h2,.cath{font-size:clamp(26px,7vw,34px)}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 30px}
+.big{position:absolute;right:14px;top:-34px;font:italic 400 64px/1 Lora,serif;color:var(--rose);opacity:.9;pointer-events:none;text-shadow:0 2px 0 var(--card)}
+.cb{position:relative}.cb .tag{margin-top:6px}.cb .rule{width:36px;height:1px;background:var(--rose);opacity:.5;margin:10px auto 12px}
+.seal{position:absolute;left:12px;top:12px;z-index:2;background:rgba(243,238,234,.94);color:var(--ink);font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:6px 10px;border:1px solid rgba(43,35,38,.2)}
+.pdots{display:flex;gap:6px;justify-content:center;margin:-4px 0 10px}.pdots i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .3s,transform .3s}.pdots i.on{background:var(--rose);transform:scale(1.25)}
+.strip{scroll-behavior:smooth}
+button,.btn{transition:transform .18s ease,background-color .25s,color .25s,box-shadow .25s,opacity .25s}
+button:active:not(:disabled),.btn:active{transform:scale(.97)}
+.chip{transition:background-color .2s,color .2s,transform .15s}
+@media(hover:hover){button:hover:not(:disabled),.btn:hover{box-shadow:0 6px 18px rgba(60,30,30,.18)}.card:hover{transform:translateY(-4px);box-shadow:0 16px 38px rgba(60,30,30,.16)}.ph img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}.card:hover .ph img{transform:scale(1.035)}}
+.ov{animation:ovIn .28s ease both}.ov>.sheet{animation:shIn .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ovIn{from{opacity:0}}@keyframes shIn{from{transform:translateY(28px);opacity:0}}
+/* entrada da capa (só na primeira carga) */
+.intro .logo,.intro .hero>*,.intro .cta,.intro .lead{animation:up .9s cubic-bezier(.2,.75,.2,1) both}
+.intro .hero h1{animation-delay:.12s}.intro .hb{animation-delay:.22s}.intro .hs{animation-delay:.36s}.intro .hc{animation-delay:.5s}.intro .tg{animation-delay:.62s}.intro .lead{animation-delay:.7s}.intro .cta{animation-delay:.78s}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 @media print{body:after,.noprint{display:none!important}body{background:#fff}main{padding:0}}
 </style></head><body><main id="app"></main>
 <script id="data" type="application/json">{"gallery": [], "reviews": [], "cover": {"title": "Olá, seja bem-vinda!", "text": "Sou Marina Silveira, lash designer. Meu diferencial é entregar cílios de alto padrão, com cuidado, delicadeza e acabamento impecável.", "tagline": "Nosso espaço é dedicado a elevar a sua beleza, realçando-a com naturalidade.", "big": {"src": "/img/cover-big.webp", "x": 0.5, "y": 0.5, "z": 1}, "small": {"src": "/img/cover-small.webp", "x": 0.5, "y": 0.38, "z": 1}}, "phone": "5593991231206", "insta": "@marinasilve_cilios", "link": "https://marinasilveira.netlify.app/", "models": [{"id": "m0", "name": "Clássico", "tag": "Técnica", "descr": "Leveza e delicadeza para o dia a dia.", "apl": 160, "man": 110, "photos": [{"src": "/img/m0.webp", "x": 0.43, "y": 0.45, "z": 1.9}]}, {"id": "m1", "name": "Brasileiro", "tag": "Volume", "descr": "Fios em “Y”: volume com naturalidade.", "apl": 180, "man": 130, "photos": [{"src": "/img/m1.webp", "x": 0.31, "y": 0.45, "z": 1.9}]}, {"id": "m2", "name": "Árabe", "tag": "Volume", "descr": "Olhar marcante e cheio de personalidade.", "apl": 190, "man": 140, "photos": [{"src": "/img/m2.webp", "x": 0.69, "y": 0.4, "z": 1.4}]}, {"id": "m3", "name": "Egípcio", "tag": "Volume", "descr": "Volume com acabamento sofisticado e elegante.", "apl": 180, "man": 130, "photos": [{"src": "/img/m3.webp", "x": 0.33, "y": 0.6, "z": 1.7}]}, {"id": "m4", "name": "Fox", "tag": "Volume", "descr": "Efeito alongado que valoriza o formato do olhar.", "apl": 190, "man": 140, "photos": [{"src": "/img/m4.webp", "x": 0.5, "y": 0.57, "z": 1.15}]}, {"id": "m5", "name": "Angel", "tag": "Volume", "descr": "Delicado, leve e com muito charme.", "apl": 170, "man": 130, "photos": [{"src": "/img/m5.webp", "x": 0.5, "y": 0.57, "z": 1.25}]}, {"id": "m6", "name": "Efeito Rímel", "tag": "Efeito", "descr": "Aquele olhar de rímel, sem precisar de rímel.", "apl": 170, "man": 120, "photos": [{"src": "/img/m6.webp", "x": 0.775, "y": 0.49, "z": 1.43}]}, {"id": "m7", "name": "Sirena", "tag": "Estilo", "descr": "Olhar elevado, com curvatura e destaque.", "apl": 170, "man": 120, "photos": [{"src": "/img/m7.webp", "x": 0.23, "y": 0.36, "z": 1.7}]}], "city": "", "hours": "", "faq": null}</script>
@@ -90,16 +114,22 @@ function ph(p,alt){const d=h('div',{class:'ph'});d._p=p;const im=h('img',{src:p.
 function hph(p,cls,ratio){const d=ph(p);d.firstChild.loading='eager';d.className+=' '+cls;d.style.cssText='flex:none;aspect-ratio:'+ratio;return d}
 const relay=()=>document.querySelectorAll('.ph').forEach(lay);addEventListener('resize',relay);
 let editing=false,canEdit=false,dirty=false,ART=null,ASSETS=null,DL=null,API=false,PIN='',NEWPIN='';const app=document.getElementById('app');
-function render(){const y=scrollY;app.replaceChildren(page());scrollTo(0,y);requestAnimationFrame(relay);setTimeout(relay,150)}
+const SEEN=new Set();let IO=null;
+function reveal(){const els=document.querySelectorAll('.rv');if(editing||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(e=>e.classList.add('in'));return}
+if(IO)IO.disconnect();IO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');SEEN.add(e.target.dataset.rv);IO.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+let n=0;els.forEach(e=>{if(SEEN.has(e.dataset.rv))e.classList.add('in');else{const r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.style.transitionDelay=Math.min(n++*70,280)+'ms';IO.observe(e)}})}
+let FIRST=true;function render(){const y=scrollY;if(FIRST){document.body.classList.add('intro');setTimeout(()=>document.body.classList.remove('intro'),1800);FIRST=false}app.replaceChildren(page());scrollTo(0,y);reveal();requestAnimationFrame(relay);setTimeout(relay,150)}
 const touch=()=>{dirty=true;const b=document.getElementById('pub');if(b)b.disabled=false};
 function page(){if(ROUTE!=='home'&&!editing)return fidPage();const w=h('div');
 if(editing){w.append(bar());if(VIEW==='fid')return w.append(fidAdmin()),w;w.append(settings(),coverBox(),faqBox())}
 const cv=S.cover;w.append(h('img',{class:'logo',src:LOGO,alt:'Marina Lash Designer',width:300,height:92}));
 if(cv)w.append(h('div',{class:'hero'},h('h1',{},cv.title),hph(cv.big,'hb','2/3'),hph(cv.small,'hs','11/20'),h('div',{class:'hc'},cv.text),h('div',{class:'tg'},cv.tagline)));
-w.append(h('p',{class:'sub',style:'margin-bottom:14px'},'Escolha a técnica, a data e o horário que você prefere e peça seu agendamento pelo WhatsApp'),h('div',{style:'text-align:center;margin-bottom:26px'},h('button',{class:'alt sm',on:{click:share}},'Compartilhar catálogo')));
+w.append(h('div',{class:'cta'},h('button',{on:{click:()=>document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})}},'Agendar meu horário'),h('a',{class:'btn',style:'background:transparent;color:var(--ink);border:1.3px solid var(--ink)',href:'#fidsec'},'Cartão fidelidade')),
+h('div',{class:'eyebrow rv','data-rv':'cat-eb'},'Catálogo'),h('h2',{class:'cath rv','data-rv':'cat-h',style:'text-align:center;letter-spacing:.06em;text-transform:uppercase'},'Nossas técnicas'),h('p',{class:'sub lead',style:'margin:8px auto 14px;max-width:440px'},'Escolha a técnica, a data e o horário que você prefere e peça seu agendamento pelo WhatsApp'),h('div',{style:'text-align:center;margin-bottom:44px'},h('button',{class:'alt sm',on:{click:share}},'Compartilhar catálogo')));
 const g=h('div',{class:'grid',id:'catalogo'});
 S.models.forEach((m,i)=>{const photos=m.photos.length?m.photos.map((p,k)=>ph(p,'Extensão de cílios '+m.name+(m.photos.length>1?' · foto '+(k+1):''))):[h('div',{class:'ph',style:'display:grid;place-items:center;color:var(--mute)'},'Sem foto')];
-const c=h('div',{class:'card'},h('div',{class:'strip'},photos),h('div',{class:'cb'},h('div',{class:'tag'},h('span',{class:'num'},num(i)+' · '),m.tag),h('h2',{},m.name),m.descr?h('p',{class:'de'},m.descr):'',m.photos.length>1?h('div',{class:'dots'},'← deslize para ver '+m.photos.length+' fotos →'):'',
+const strip=h('div',{class:'strip'},photos),pd=m.photos.length>1?h('div',{class:'pdots','aria-hidden':'true'},m.photos.map((_,k)=>h('i',{class:k?'':'on'}))):'';if(pd)strip.addEventListener('scroll',()=>{const k=Math.round(strip.scrollLeft/strip.clientWidth);[...pd.children].forEach((d,j)=>d.classList.toggle('on',j===k))},{passive:true});
+const c=h('div',{class:'card rv','data-rv':'m'+i},m.badge?h('div',{class:'seal'},m.badge):'',strip,h('div',{class:'cb'},h('div',{class:'big','aria-hidden':'true'},num(i)),h('div',{class:'tag'},m.tag),h('h2',{},m.name),h('div',{class:'rule'}),m.descr?h('p',{class:'de'},m.descr):'',pd,m.photos.length>1?h('div',{class:'dots'},'deslize para ver as '+m.photos.length+' fotos'):'',
 h('div',{class:'pr'},h('div',{},h('b',{},R(m.apl)),h('span',{},'Aplicação')),h('div',{},h('b',{},R(m.man)),h('span',{},'Manutenção'))),h('button',{on:{click:()=>book(m,i)}},'Agendar')));
 if(editing)c.append(edcard(m,i));g.append(c)});
 w.append(g);if(editing)w.append(h('div',{style:'text-align:center;margin-top:22px'},h('button',{on:{click:()=>{S.models.push({id:'m'+Date.now(),name:'Nova técnica',tag:'Volume',descr:'',apl:0,man:0,photos:[]});touch();render()}}},'+ Nova técnica')));
@@ -131,7 +161,7 @@ function settings(){const f=(l,k)=>[h('label',{},l),h('input',{value:S[k]||'',on
 return h('div',{class:'box'},h('div',{class:'h',style:'margin-top:0'},'Contato e link'),...f('WhatsApp da Marina (55 + DDD + número)','phone'),...f('Instagram','insta'),...f('Link desta página (aparece no PDF)','link'),...f('Cidade / bairro (aparece no rodapé; deixe vazio para esconder)','city'),h('label',{},'Horários de atendimento (deixe vazio para esconder)'),h('textarea',{rows:3,placeholder:'Ex.: Seg a Sex · 8h às 19h',on:{change:e=>{S.hours=e.target.value;touch()}}},S.hours||''),h('label',{},'Nova senha da Área da Marina (deixe em branco para manter)'),h('input',{type:'password',autocomplete:'new-password',on:{change:e=>{if(API)NEWPIN=e.target.value;else if(e.target.value)S.pin=e.target.value;touch()}}}),h('p',{class:'mini'},'Dica: toque em "Ajustar" numa foto para enquadrar. Depois toque no botão de salvar da barra de cima.'))}
 function edcard(m,i){const fi=h('input',{type:'file',accept:'image/*',multiple:true,style:'display:none',on:{change:async e=>{for(const f of e.target.files){const src=await upload(f);if(src)m.photos.push({src,x:.5,y:.5,z:1})}touch();render()}}});
 const fld=(l,k,ty)=>h('div',{},h('label',{},l),h('input',{type:ty||'text',value:m[k],on:{change:e=>{m[k]=ty==='number'?+e.target.value:e.target.value;touch();render()}}}));
-return h('div',{class:'ed'},h('div',{class:'row'},fld('Nome','name'),fld('Rótulo (Volume, Técnica…)','tag')),fld('Descrição curta','descr'),h('div',{class:'row'},fld('Aplicação (R$)','apl','number'),fld('Manutenção (R$)','man','number')),
+return h('div',{class:'ed'},h('div',{class:'row'},fld('Nome','name'),fld('Rótulo (Volume, Técnica…)','tag')),fld('Descrição curta','descr'),fld('Selo (ex.: Mais pedida — deixe vazio para não mostrar)','badge'),h('div',{class:'row'},fld('Aplicação (R$)','apl','number'),fld('Manutenção (R$)','man','number')),
 h('div',{class:'thumbs'},m.photos.map((p,k)=>h('div',{},ph(p),h('div',{class:'row',style:'margin-top:4px;gap:4px'},h('button',{class:'alt sm',on:{click:()=>editor(m,k)}},'Ajustar'),k?h('button',{class:'alt sm',on:{click:()=>{m.photos.unshift(m.photos.splice(k,1)[0]);touch();render()}}},'Capa'):'',h('button',{class:'alt sm',on:{click:()=>{if(confirm('Excluir esta foto?')){m.photos.splice(k,1);touch();render()}}}},'✕'))))),
 h('div',{class:'row',style:'gap:6px'},h('button',{class:'sm',on:{click:()=>fi.click()}},'+ Fotos'),fi,i?h('button',{class:'alt sm',on:{click:()=>{S.models.splice(i-1,0,S.models.splice(i,1)[0]);touch();render()}}},'↑'):'',i<S.models.length-1?h('button',{class:'alt sm',on:{click:()=>{S.models.splice(i+1,0,S.models.splice(i,1)[0]);touch();render()}}},'↓'):'',h('button',{class:'alt sm',on:{click:()=>{if(confirm('Excluir a técnica '+m.name+'?')){S.models.splice(i,1);touch();render()}}}},'Excluir técnica')))}
 function shrink(f){return new Promise((r,j)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);c.toBlob(r,'image/jpeg',.86)};im.onerror=j;im.src=URL.createObjectURL(f)})}
@@ -204,7 +234,7 @@ if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)
 const upBtn=(it,k,l,after)=>{const fi=h('input',{type:'file',accept:'image/*',style:'display:none',on:{change:async e=>{const f=e.target.files[0];if(!f)return;const src=await upload(f);if(src){it[k]={src,x:.5,y:.5,z:1};touch();render()}}}});
 return [h('button',{class:'alt sm',on:{click:()=>fi.click()}},(it[k]?'Trocar ':'Enviar ')+l),fi,it[k]?h('button',{class:'alt sm',on:{click:()=>editorP(it[k],'Ajustar foto · '+l,'1/1',p=>{it[k]=p;touch();render()})}},'Ajustar '+l):'']};
 function gallerySec(){const G=S.gallery||(S.gallery=[]);if(!G.length&&!editing)return h('div');const w=h('div',{style:'margin-top:50px'});
-w.append(h('h2',{style:'text-align:center;font-size:26px;letter-spacing:.06em;text-transform:uppercase'},'Antes e depois'),h('p',{class:'sub',style:'margin:4px 0 18px'},'Resultados das nossas clientes'));
+w.className='sec';w.style.cssText='';w.append(h('div',{class:'eyebrow'},'Resultados'),h('h2',{style:'text-align:center;font-size:clamp(26px,7vw,34px);letter-spacing:.06em;text-transform:uppercase'},'Antes e depois'),h('p',{class:'sub',style:'margin:4px 0 18px'},'Resultados das nossas clientes'));
 const g=h('div',{class:'grid'});
 G.forEach((it,i)=>{const pic=(k,l)=>it[k]?h('div',{style:'position:relative;flex:1;min-width:0'},hph(it[k],'','1/1'),h('span',{style:'position:absolute;left:6px;top:6px;background:var(--ink);color:var(--bg);font-size:10px;letter-spacing:.2em;padding:2px 7px;text-transform:uppercase'},l)):h('div',{style:'flex:1;aspect-ratio:1/1;display:grid;place-items:center;background:var(--line);color:var(--mute);font-size:12px'},'Sem foto');
 const c=h('div',{class:'card'},h('div',{style:'display:flex;gap:2px'},pic('before','Antes'),pic('after','Depois')),it.caption?h('div',{class:'cb',style:'padding:10px 16px 14px'},h('p',{class:'de',style:'margin:0'},it.caption)):'');
@@ -219,12 +249,12 @@ const fdate=d=>{try{return new Date(d).toLocaleDateString('pt-BR')}catch(e){retu
 async function revAct(action,id){try{const r=await fetch('/api/reviews',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pin:PIN,action,id})});if(!r.ok)throw new Error('erro '+r.status);await loadRev(true);render()}catch(e){alert('Não consegui: '+e.message)}}
 function reviewsSec(){if(!API)return h('div');const ap=REV.filter(r=>r.approved),w=h('div',{style:'margin-top:50px'});
 const avg=ap.length?ap.reduce((a,r)=>a+r.rating,0)/ap.length:0;
-w.append(h('h2',{style:'text-align:center;font-size:26px;letter-spacing:.06em;text-transform:uppercase'},'Avaliações'),
+w.className='sec';w.style.cssText='';w.append(h('div',{class:'eyebrow rv','data-rv':'r-eb'},'Depoimentos'),h('h2',{class:'rv','data-rv':'r-h',style:'text-align:center;font-size:clamp(26px,7vw,34px);letter-spacing:.06em;text-transform:uppercase'},'Avaliações'),
 ap.length?h('p',{class:'sub',style:'margin:6px 0 4px'},h('span',{style:'color:var(--rose);font-size:20px;letter-spacing:2px'},stars(Math.round(avg))),' ',avg.toFixed(1).replace('.',',')+' · '+ap.length+(ap.length>1?' avaliações':' avaliação')):h('p',{class:'sub',style:'margin:6px 0 4px'},'Conte como foi a sua experiência'),
 h('div',{style:'text-align:center;margin:10px 0 20px'},h('button',{on:{click:rsheet}},'Deixar minha avaliação')));
 if(editing)w.append(h('div',{style:'text-align:center;margin:-8px 0 18px'},h('button',{class:'alt sm',on:{click:()=>copy(ORIGIN+'/?avaliar=1','Link copiado! Envie para a cliente pelo WhatsApp.')}},'Copiar link para pedir avaliação')));
 const all=editing?REV:ap,shown=editing||REVALL?all:all.slice(0,6);if(shown.length){const g=h('div',{class:'grid'});
-shown.forEach(r=>{const c=h('div',{class:'card'},h('div',{class:'cb',style:'padding:20px 20px 16px'},h('div',{style:'color:var(--rose);font-size:18px;letter-spacing:2px;margin-bottom:6px'},stars(r.rating)),h('p',{style:'font:italic 400 16px/1.5 Lora,serif;margin:0 0 10px'},'“'+r.text+'”'),h('div',{class:'tag'},r.name+' · '+fdate(r.date))));
+shown.forEach(r=>{const c=h('div',{class:'card rv','data-rv':'rv'+r.id},h('div',{class:'cb',style:'padding:20px 20px 16px'},h('div',{style:'color:var(--rose);font-size:18px;letter-spacing:2px;margin-bottom:6px'},stars(r.rating)),h('p',{style:'font:italic 400 16px/1.5 Lora,serif;margin:0 0 10px'},'“'+r.text+'”'),h('div',{class:'tag'},r.name+' · '+fdate(r.date))));
 if(editing)c.append(h('div',{class:'ed'},h('div',{class:'mini',style:'margin-bottom:8px'},r.approved?'Publicada no site':'⏳ Aguardando a sua aprovação'),h('div',{class:'row',style:'gap:6px'},r.approved?h('button',{class:'alt sm',on:{click:()=>revAct('unapprove',r.id)}},'Ocultar'):h('button',{class:'sm',on:{click:()=>revAct('approve',r.id)}},'Aprovar'),h('button',{class:'alt sm',on:{click:()=>{if(confirm('Excluir esta avaliação?'))revAct('delete',r.id)}}},'Excluir'))));
 g.append(c)});w.append(g);if(shown.length<all.length)w.append(h('div',{style:'text-align:center;margin-top:16px'},h('button',{class:'alt',on:{click:()=>{REVALL=true;render()}}},'Ver todas as '+all.length+' avaliações')))}
 return w}
@@ -309,8 +339,8 @@ fetch('/api/fid?cfg=1').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.cfg){FCFG=j
 
 /* ---- seção na página inicial ---- */
 function fidSec(){const mine=LS.get('mls_card');
-return h('section',{class:'sec',id:'fidsec'},h('h2',{},'Cartão fidelidade'),h('p',{class:'sub',style:'margin:4px 0 18px'},'Digital, direto no seu celular · sem baixar aplicativo'),
-h('div',{class:'fidbox'},stampsEl(Math.min(3,FCFG.goal),FCFG.goal),
+return h('section',{class:'sec',id:'fidsec'},h('div',{class:'eyebrow rv','data-rv':'f-eb'},'Fidelidade'),h('h2',{class:'rv','data-rv':'f-h'},'Cartão fidelidade'),h('p',{class:'sub',style:'margin:4px 0 18px'},'Digital, direto no seu celular · sem baixar aplicativo'),
+h('div',{class:'fidbox rv','data-rv':'f-box'},stampsEl(Math.min(3,FCFG.goal),FCFG.goal),
 h('p',{style:'margin:6px 0 4px;font:400 19px/1.45 Lora,serif'},'A cada manutenção você ganha 1 carimbo. Com '+FCFG.goal+' carimbos, a '+(FCFG.goal+1)+'ª manutenção é grátis!'),
 h('p',{class:'mini',style:'margin:0 0 16px'},'E indicando uma amiga você ganha '+FCFG.refReward+'.'),
 h('div',{class:'row',style:'justify-content:center'},mine?h('a',{class:'btn',href:'/c/'+mine},'Ver meu cartão'):h('a',{class:'btn',href:'/fidelidade'},'Quero participar'))))}
@@ -369,7 +399,7 @@ h('a',{class:'btn',style:'background:#25D366;color:#103b22',target:'_blank',rel:
 
 /* ---- perguntas frequentes ---- */
 function faqSec(){const L=(S.faq&&S.faq.length?S.faq:FAQ_PADRAO).filter(x=>x.q&&x.a);if(!L.length)return h('div');
-return h('section',{class:'sec faq'},h('h2',{},'Dúvidas e cuidados'),h('p',{class:'sub',style:'margin:4px 0 18px'},'Tudo o que você precisa saber antes e depois da extensão'),L.map(x=>h('details',{},h('summary',{},x.q),h('p',{},x.a))))}
+return h('section',{class:'sec faq'},h('div',{class:'eyebrow rv','data-rv':'q-eb'},'Cuidados'),h('h2',{class:'rv','data-rv':'q-h'},'Dúvidas e cuidados'),h('p',{class:'sub',style:'margin:4px 0 18px'},'Tudo o que você precisa saber antes e depois da extensão'),L.map((x,i)=>h('details',{class:'rv','data-rv':'q'+i},h('summary',{},x.q),h('p',{},x.a))))}
 function faqBox(){if(!S.faq||!S.faq.length)S.faq=FAQ_PADRAO.map(x=>({...x}));const F=S.faq;
 return h('div',{class:'box'},h('div',{class:'h',style:'margin-top:0'},'Dúvidas e cuidados (FAQ)'),h('p',{class:'mini'},'Edite as perguntas e respostas. Depois toque em "Salvar alterações".'),
 F.map((x,i)=>h('div',{style:'border-top:1px dashed var(--line);padding:8px 0'},h('label',{},'Pergunta '+(i+1)),h('input',{value:x.q,on:{change:e=>{x.q=e.target.value;touch()}}}),h('label',{},'Resposta'),h('textarea',{rows:3,on:{change:e=>{x.a=e.target.value;touch()}}},x.a),h('button',{class:'alt sm',style:'margin-top:6px',on:{click:()=>{if(confirm('Excluir esta pergunta?')){F.splice(i,1);touch();render()}}}},'Excluir'))),
