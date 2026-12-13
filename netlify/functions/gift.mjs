@@ -9,7 +9,7 @@ const CFG = {
   pix: {
     chave: "+5593991231206",   // chave Pix (celular no formato +55DDDNÚMERO)
     nome: "MARINA SILVEIRA",   // nome do recebedor (até 25 letras, sem acento)
-    cidade: "BRASIL",          // PREENCHER: cidade do recebedor (até 15 letras, sem acento)
+    cidade: "ALTAMIRA",        // cidade do recebedor (até 15 letras, sem acento)
   },
   valorMin: 50,                // valor livre: mínimo
   valorMax: 2000,              // valor livre: máximo
