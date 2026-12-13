@@ -318,7 +318,7 @@ const HEAD0=document.head.innerHTML;
 const P0=location.pathname.replace(/\/+$/,'');
 let ROUTE=P0==='/fidelidade'?'fid':P0==='/fidelidade/qr'?'qr':/^\/c\/[A-Za-z0-9_-]{22}$/.test(P0)?'card':'home';
 const QS=new URLSearchParams(location.search);let OPEN_CODE=(QS.get('cliente')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-let VIEW='cat',FCFG={goal:5,refReward:'uma higienização grátis'},BIP=null,REVALL=false;
+let VIEW='cat',FCFG={goal:5,refReward:'10% de desconto na próxima manutenção'},BIP=null,REVALL=false;
 const FID={list:[],cfg:{},q:'',tab:'all'};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e});
 addEventListener('scroll',()=>{const s=document.querySelector('.sticky');if(s)s.classList.toggle('show',scrollY>480)},{passive:true});

@@ -6,7 +6,7 @@ import { createHash, randomBytes } from "node:crypto";
    ================================================================ */
 const CFG = {
   goal: 5,                                  // carimbos para ganhar a manutenção grátis (a 6ª é grátis)
-  refReward: "uma higienização grátis",     // prêmio de quem indica. Ex.: "R$ 30 de desconto"
+  refReward: "10% de desconto na próxima manutenção", // prêmio de quem indica
   remindMin: 18,                            // lembrete: a partir de X dias do último atendimento...
   remindMax: 21,                            // ...até Y dias
   // {nome} = primeiro nome · {carimbos} = carimbos atuais · {faltam} = quantos faltam
