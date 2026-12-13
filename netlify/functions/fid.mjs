@@ -1,5 +1,6 @@
 import { getStore } from "@netlify/blobs";
 import { createHash, randomBytes } from "node:crypto";
+import { notify } from "../lib/push.mjs";
 
 /* ================================================================
    CONFIGURAÇÃO DO CARTÃO FIDELIDADE  (edite aqui e publique)
@@ -143,6 +144,7 @@ export default async (req, context) => {
     await store.set("fid/tel/" + phone, c.id);
     await store.set("fid/code/" + code, c.id);
     await audit("signup", c, { refBy });
+    await notify(store, "💕 Nova cliente no cartão fidelidade", name + (refByName ? " (indicada por " + refByName + ")" : ""), "/?admin=fid");
     return J({ ok: true, id: c.id });
   }
 

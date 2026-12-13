@@ -21,6 +21,16 @@
   to = "/index.html"
   status = 200
 
+[[redirects]]
+  from = "/presente"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/vale/*"
+  to = "/index.html"
+  status = 200
+
 [[headers]]
   for = "/img/*"
   [headers.values]

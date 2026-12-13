@@ -15,3 +15,11 @@ Endereços novos:
 
 Não precisa de banco novo nem de variáveis de ambiente: tudo fica no
 Netlify Blobs, que o site já usava. A senha da Área da Marina continua a mesma.
+
+VALE-PRESENTE
+  /presente          -> a cliente compra (técnica ou valor) e paga pelo Pix
+  /vale/CODIGO       -> o vale (a amiga se cadastra e agenda)
+  Configuração do Pix: netlify/functions/gift.mjs (bloco CFG no topo)
+
+AVISOS NO CELULAR DA MARINA
+  Área da Marina -> botão "🔔 Avisos" (no iPhone: abrir pelo ícone da tela inicial)

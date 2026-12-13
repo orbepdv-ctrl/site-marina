@@ -1,5 +1,6 @@
 import { getStore } from "@netlify/blobs";
 import { createHash, randomUUID } from "node:crypto";
+import { notify } from "../lib/push.mjs";
 
 const J = (o, s = 200) =>
   new Response(JSON.stringify(o), {
@@ -37,6 +38,7 @@ export default async (req, context) => {
       await store.set(key, String(Date.now()));
       list.push({ id: randomUUID(), name, rating, text, date: new Date().toISOString(), approved: false });
       await store.set("reviews", JSON.stringify(list));
+      await notify(store, "⭐ Nova avaliação", name + " deu " + rating + " estrela(s) · aguardando sua aprovação", "/?admin=1");
       return J({ ok: true });
     }
 

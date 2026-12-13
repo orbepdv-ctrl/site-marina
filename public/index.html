@@ -121,7 +121,7 @@ let n=0;els.forEach(e=>{if(SEEN.has(e.dataset.rv))e.classList.add('in');else{con
 let FIRST=true;function render(){const y=scrollY;if(FIRST){document.body.classList.add('intro');setTimeout(()=>document.body.classList.remove('intro'),1800);FIRST=false}app.replaceChildren(page());scrollTo(0,y);reveal();requestAnimationFrame(relay);setTimeout(relay,150)}
 const touch=()=>{dirty=true;const b=document.getElementById('pub');if(b)b.disabled=false};
 function page(){if(ROUTE!=='home'&&!editing)return fidPage();const w=h('div');
-if(editing){w.append(bar());if(VIEW==='fid')return w.append(fidAdmin()),w;w.append(settings(),coverBox(),faqBox())}
+if(editing){w.append(bar());if(VIEW==='fid')return w.append(fidAdmin()),w;if(VIEW==='gift')return w.append(giftAdmin()),w;w.append(settings(),coverBox(),faqBox())}
 const cv=S.cover;w.append(h('img',{class:'logo',src:LOGO,alt:'Marina Lash Designer',width:300,height:92}));
 if(cv)w.append(h('div',{class:'hero'},h('h1',{},cv.title),hph(cv.big,'hb','2/3'),hph(cv.small,'hs','11/20'),h('div',{class:'hc'},cv.text),h('div',{class:'tg'},cv.tagline)));
 w.append(h('div',{class:'cta'},h('button',{on:{click:()=>document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})}},'Agendar meu horário'),h('a',{class:'btn',style:'background:transparent;color:var(--ink);border:1.3px solid var(--ink)',href:'#fidsec'},'Cartão fidelidade')),
@@ -133,17 +133,17 @@ const c=h('div',{class:'card rv','data-rv':'m'+i},m.badge?h('div',{class:'seal'}
 h('div',{class:'pr'},h('div',{},h('b',{},R(m.apl)),h('span',{},'Aplicação')),h('div',{},h('b',{},R(m.man)),h('span',{},'Manutenção'))),h('button',{on:{click:()=>book(m,i)}},'Agendar')));
 if(editing)c.append(edcard(m,i));g.append(c)});
 w.append(g);if(editing)w.append(h('div',{style:'text-align:center;margin-top:22px'},h('button',{on:{click:()=>{S.models.push({id:'m'+Date.now(),name:'Nova técnica',tag:'Volume',descr:'',apl:0,man:0,photos:[]});touch();render()}}},'+ Nova técnica')));
-w.append(fidSec(),gallerySec(),reviewsSec(),faqSec());if(editing)w.append(artBox());
+w.append(fidSec(),giftSec(),gallerySec(),reviewsSec(),faqSec());if(editing)w.append(artBox());
 w.append(infoSec(),h('div',{class:'mini',style:'text-align:center;margin-top:30px'},'Marina Lash Designer'));
 if(!editing)w.append(h('div',{style:'text-align:center;margin-top:6px'},h('a',{style:'font-size:12px;color:var(--mute);cursor:pointer;text-decoration:underline;display:inline-block;padding:10px',role:'button',tabindex:0,on:{click:login,keydown:e=>{if(e.key==='Enter')login()}}},'Área da Marina')),stickyBar());return w}
 function login(){const i=h('input',{type:'password',placeholder:'Senha',inputmode:'numeric'}),ov=h('div',{class:'ov',style:'align-items:center',on:{click:e=>{if(e.target===ov)ov.remove()}}});
-const ok=async()=>{ov.remove();editing=true;canEdit=true;VIEW=OPEN_CODE?'fid':'cat';if(OPEN_CODE)await fidLoad();render();scrollTo(0,0);if(OPEN_CODE){const c=FID.list.find(x=>x.code===OPEN_CODE);OPEN_CODE='';if(c)fidClient(c)}},bad=()=>{i.value='';i.placeholder='Senha incorreta'};
+const ok=async()=>{ov.remove();editing=true;canEdit=true;VIEW=OPEN_CODE?'fid':(OPEN_VIEW||'cat');if(VIEW==='fid')await fidLoad();if(VIEW==='gift')await giftLoad();OPEN_VIEW='';render();scrollTo(0,0);if(OPEN_CODE){const c=FID.list.find(x=>x.code===OPEN_CODE);OPEN_CODE='';if(c)fidClient(c)}},bad=()=>{i.value='';i.placeholder='Senha incorreta'};
 const go=async()=>{if(!API){i.value===(S.pin||'1234')?ok():bad();return}try{const r=await fetch('/api/catalog',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'check',pin:i.value})});if(r.ok){PIN=i.value;await loadRev(true);ok()}else bad()}catch(e){i.value='';i.placeholder='Sem conexão. Tente de novo.'}};i.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
 ov.append(h('div',{class:'sheet'},h('h3',{style:'font-size:22px'},'Área da Marina'),h('label',{},'Senha'),i,h('div',{class:'row',style:'margin-top:14px'},h('button',{class:'alt',on:{click:()=>ov.remove()}},'Cancelar'),h('button',{on:{click:go}},'Entrar'))));document.body.append(ov);i.focus()}
 /* ===== pedido de agendamento pelo WhatsApp ===== */
 function book(m,i){const st={kind:'Aplicação',date:'',time:'',name:'',city:''};const ov=h('div',{class:'ov',on:{click:e=>{if(e.target===ov)ov.remove()}}}),sh=h('div',{class:'sheet'});ov.append(sh);document.body.append(ov);
 const times=[];for(let t=8;t<=19;t++)times.push(pad(t)+':00');const today=iso(new Date());
-const link=h('a',{class:'btn',target:'_blank',rel:'noopener',style:'width:100%;text-align:center;margin-top:16px'},'Enviar pedido pelo WhatsApp');
+const link=h('a',{class:'btn',target:'_blank',rel:'noopener',style:'width:100%;text-align:center;margin-top:16px'},'Enviar pedido pelo WhatsApp');link.addEventListener('click',()=>{try{fetch('/api/push',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({action:'booking',text:st.name.trim()+' · '+m.name+' ('+st.kind+') · '+brd(st.date)+' às '+st.time})})}catch(e){}});
 function upd(){const ok=st.date&&st.time&&st.name.trim().length>1;const d=st.date?new Date(st.date+'T12:00'):null;const price=st.kind==='Aplicação'?m.apl:m.man;
 const msg=ok?`Olá, Marina! Me chamo ${st.name.trim()}${st.city.trim()?' ('+st.city.trim()+')':''}. Gostaria de agendar ${m.name} (${st.kind} - ${R(price)}) para ${WD[d.getDay()]}, ${brd(st.date)} às ${st.time}. Pode confirmar a disponibilidade? 💗`:'';
 if(ok)link.href='https://wa.me/'+S.phone+'?text='+encodeURIComponent(msg);else link.removeAttribute('href');link.style.opacity=ok?1:.35;link.style.pointerEvents=ok?'auto':'none'}
@@ -155,8 +155,8 @@ h('label',{},'Seu nome'),h('input',{value:st.name,placeholder:'Nome',on:{input:e
 h('p',{class:'mini',style:'margin-top:10px'},'A Marina vai confirmar com você a disponibilidade do dia e do horário.'),link,h('div',{style:'text-align:center;margin-top:12px'},h('button',{class:'alt sm',on:{click:()=>ov.remove()}},'Fechar')));upd();requestAnimationFrame(relay)}
 draw()}
 /* ===== edição ===== */
-function bar(){const tab=v=>async()=>{VIEW=v;if(v==='fid')await fidLoad();render();scrollTo(0,0)};
-return h('div',{class:'bar'},h('b',{},'Área da Marina'),h('button',{style:VIEW==='cat'?'outline:2px solid var(--rose)':'',on:{click:tab('cat')}},'Catálogo'),API?h('button',{style:VIEW==='fid'?'outline:2px solid var(--rose)':'',on:{click:tab('fid')}},'Fidelidade'):'',VIEW==='cat'?h('button',{id:'pub',disabled:!dirty,on:{click:publish}},API?'Salvar alterações':'Baixar página atualizada'):'',VIEW==='cat'?h('button',{on:{click:pdf}},'Baixar PDF'):'',h('button',{on:{click:()=>{if(dirty&&!confirm('Há alterações não publicadas. Sair mesmo assim?'))return;editing=false;render()}}},'Sair'))}
+function bar(){const tab=v=>async()=>{VIEW=v;if(v==='fid')await fidLoad();if(v==='gift')await giftLoad();render();scrollTo(0,0)};
+return h('div',{class:'bar'},h('b',{},'Área da Marina'),h('button',{style:VIEW==='cat'?'outline:2px solid var(--rose)':'',on:{click:tab('cat')}},'Catálogo'),API?h('button',{style:VIEW==='fid'?'outline:2px solid var(--rose)':'',on:{click:tab('fid')}},'Fidelidade'):'',API?h('button',{style:VIEW==='gift'?'outline:2px solid var(--rose)':'',on:{click:tab('gift')}},'Vale-presente'+(GIFT.list.filter(g=>g.status==='aguardando').length?' ('+GIFT.list.filter(g=>g.status==='aguardando').length+')':'')):'',API?h('button',{on:{click:pushSetup}},'🔔 Avisos'):'',VIEW==='cat'?h('button',{id:'pub',disabled:!dirty,on:{click:publish}},API?'Salvar alterações':'Baixar página atualizada'):'',VIEW==='cat'?h('button',{on:{click:pdf}},'Baixar PDF'):'',h('button',{on:{click:()=>{if(dirty&&!confirm('Há alterações não publicadas. Sair mesmo assim?'))return;editing=false;render()}}},'Sair'))}
 function settings(){const f=(l,k)=>[h('label',{},l),h('input',{value:S[k]||'',on:{change:e=>{S[k]=k==='phone'?e.target.value.replace(/\D/g,''):e.target.value;touch()}}})];
 return h('div',{class:'box'},h('div',{class:'h',style:'margin-top:0'},'Contato e link'),...f('WhatsApp da Marina (55 + DDD + número)','phone'),...f('Instagram','insta'),...f('Link desta página (aparece no PDF)','link'),...f('Cidade / bairro (aparece no rodapé; deixe vazio para esconder)','city'),h('label',{},'Horários de atendimento (deixe vazio para esconder)'),h('textarea',{rows:3,placeholder:'Ex.: Seg a Sex · 8h às 19h',on:{change:e=>{S.hours=e.target.value;touch()}}},S.hours||''),h('label',{},'Nova senha da Área da Marina (deixe em branco para manter)'),h('input',{type:'password',autocomplete:'new-password',on:{change:e=>{if(API)NEWPIN=e.target.value;else if(e.target.value)S.pin=e.target.value;touch()}}}),h('p',{class:'mini'},'Dica: toque em "Ajustar" numa foto para enquadrar. Depois toque no botão de salvar da barra de cima.'))}
 function edcard(m,i){const fi=h('input',{type:'file',accept:'image/*',multiple:true,style:'display:none',on:{change:async e=>{for(const f of e.target.files){const src=await upload(f);if(src)m.photos.push({src,x:.5,y:.5,z:1})}touch();render()}}});
@@ -316,8 +316,8 @@ const FAQ_PADRAO=[
 {q:'Como faço para agendar?',a:'Escolha a técnica no catálogo, toque em "Agendar", escolha o dia e o horário de sua preferência e envie o pedido pelo WhatsApp. A Marina confirma a disponibilidade com você.'}];
 const HEAD0=document.head.innerHTML;
 const P0=location.pathname.replace(/\/+$/,'');
-let ROUTE=P0==='/fidelidade'?'fid':P0==='/fidelidade/qr'?'qr':/^\/c\/[A-Za-z0-9_-]{22}$/.test(P0)?'card':'home';
-const QS=new URLSearchParams(location.search);let OPEN_CODE=(QS.get('cliente')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+let ROUTE=P0==='/fidelidade'?'fid':P0==='/fidelidade/qr'?'qr':/^\/c\/[A-Za-z0-9_-]{22}$/.test(P0)?'card':P0==='/presente'?'gift':/^\/vale\/[A-Za-z0-9_-]{22}$/.test(P0)?'vale':'home';
+const QS=new URLSearchParams(location.search);let OPEN_VIEW=({fid:'fid',gift:'gift'})[QS.get('admin')]||(QS.get('admin')?'cat':'');let OPEN_CODE=(QS.get('cliente')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 let VIEW='cat',FCFG={goal:5,refReward:'10% de desconto na próxima manutenção'},BIP=null,REVALL=false;
 const FID={list:[],cfg:{},q:'',tab:'all'};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e});
@@ -346,7 +346,7 @@ h('p',{class:'mini',style:'margin:0 0 16px'},'E indicando uma amiga você ganha 
 h('div',{class:'row',style:'justify-content:center'},mine?h('a',{class:'btn',href:'/c/'+mine},'Ver meu cartão'):h('a',{class:'btn',href:'/fidelidade'},'Quero participar'))))}
 
 /* ---- páginas /fidelidade, /fidelidade/qr e /c/<id> ---- */
-function fidPage(){const w=h('div');document.title=ROUTE==='qr'?'QR Code · Cartão Fidelidade':'Cartão Fidelidade · Marina Lash Designer';
+function fidPage(){if(ROUTE==='gift'||ROUTE==='vale')return giftPage();const w=h('div');document.title=ROUTE==='qr'?'QR Code · Cartão Fidelidade':'Cartão Fidelidade · Marina Lash Designer';
 if(ROUTE==='qr'){const link=ORIGIN+'/fidelidade';
 w.append(h('div',{style:'max-width:520px;margin:0 auto;text-align:center;background:#fff;padding:34px 28px;box-shadow:0 8px 28px rgba(60,30,30,.10)'},h('img',{class:'logo',src:LOGO,alt:'Marina Lash Designer'}),
 h('div',{class:'tag',style:'margin-top:10px'},'Cartão fidelidade'),h('h1',{style:'font-size:30px;margin:6px 0 4px'},'Ganhe carimbos'),h('p',{style:'margin:0 0 18px;color:#4d4345'},'A cada manutenção, 1 carimbo. A '+(FCFG.goal+1)+'ª manutenção é grátis!'),
@@ -471,8 +471,93 @@ dl(new Blob(['﻿'+[head,...rows].map(r=>r.map(q).join(';')).join('\r\n')],{type
 async function fidAudit(){try{const r=await fetch('/api/fid?audit=1',{cache:'no-store',headers:{'x-pin':PIN}});const j=await r.json();const ov=h('div',{class:'ov',on:{click:e=>{if(e.target===ov)ov.remove()}}});
 ov.append(h('div',{class:'sheet'},h('h3',{style:'font-size:22px'},'Auditoria (últimos 100)'),(j.audit||[]).map(a=>h('div',{class:'hist'},new Date(a.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+' · '+(HT[a.action]||a.action)+' · '+(a.name||'')+(a.tech?' · '+a.tech:''))),h('div',{style:'text-align:center;margin-top:14px'},h('button',{class:'alt sm',on:{click:()=>ov.remove()}},'Fechar'))));document.body.append(ov)}catch(e){alert('Não consegui abrir a auditoria.')}}
 
+/* =====================  VALE-PRESENTE  ===================== */
+const GIFT={list:[],tab:'aguardando'};
+function pixPayload(key,name,city,amount,txid){const f=(id,v)=>id+String(v.length).padStart(2,'0')+v,nm=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z0-9 ]/g,'');
+const p=f('00','01')+f('26',f('00','br.gov.bcb.pix')+f('01',key))+f('52','0000')+f('53','986')+f('54',Number(amount).toFixed(2))+f('58','BR')+f('59',nm(name).slice(0,25))+f('60',nm(city).slice(0,15))+f('62',f('05',String(txid||'***').replace(/[^A-Za-z0-9]/g,'').slice(0,25)))+'6304';
+let c=0xFFFF;for(const ch of p){c^=ch.charCodeAt(0)<<8;for(let i=0;i<8;i++)c=(c&0x8000?(c<<1)^0x1021:c<<1)&0xFFFF}return p+c.toString(16).toUpperCase().padStart(4,'0')}
+const gdesc=g=>g.item&&g.item.type==='tecnica'?g.item.name+' · '+g.item.service:'Vale de '+R(g.value);
+function giftSec(){return h('section',{class:'sec',id:'presente'},h('div',{class:'eyebrow rv','data-rv':'g-eb'},'Presente'),h('h2',{class:'rv','data-rv':'g-h'},'Vale-presente'),
+h('div',{class:'fidbox rv','data-rv':'g-box'},h('div',{style:'font-size:38px;line-height:1;margin-bottom:8px'},'🎁'),h('p',{style:'margin:0 0 6px;font:400 19px/1.45 Lora,serif'},'Dê de presente um olhar lindo para quem você ama.'),
+h('p',{class:'mini',style:'margin:0 0 16px'},'Escolha a técnica ou um valor, pague pelo Pix e envie o vale para ela agendar.'),h('a',{class:'btn',href:'/presente'},'Presentear uma amiga')))}
+function giftPage(){const w=h('div');document.title='Vale-presente · Marina Lash Designer';w.append(logoLink());
+if(ROUTE==='vale'){const id=P0.split('/').pop(),box=h('div',{class:'fidbox'},h('p',{class:'sub'},'Carregando o vale…'));w.append(box);
+const load=()=>fetch('/api/gift?id='+id,{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject()).then(j=>valeView(box,j.gift,j.pix,id,load)).catch(()=>box.replaceChildren(h('h2',{style:'font-size:24px'},'Vale não encontrado'),h('p',{class:'mini'},'Confira o link ou fale com a Marina.'),h('a',{class:'btn',href:wa(S.phone,'Oi, Marina! Não consigo abrir um vale-presente.')},'Falar com a Marina')));load();return w}
+/* compra */
+const models=S.models.filter(m=>m.apl>0),st={kind:'tecnica',modelId:models[0]&&models[0].id,value:'',buyerName:'',buyerPhone:'',toName:'',message:'',website:''};
+const box=h('div',{class:'fidbox',style:'text-align:left'}),msg=h('p',{class:'mini',role:'alert',style:'color:var(--rose);min-height:1em'});
+const send=h('button',{style:'width:100%;margin-top:14px'},'Gerar Pix do presente');
+const val=()=>st.kind==='tecnica'?((models.find(m=>m.id===st.modelId)||{}).apl||0):Number(String(st.value).replace(',','.'))||0;
+const chk=()=>{send.disabled=!(val()>=50&&st.buyerName.trim().length>1&&st.buyerPhone.replace(/\D/g,'').length>=10&&st.toName.trim().length>1);send.textContent=val()?'Gerar Pix de '+R(val()):'Gerar Pix do presente'};
+send.addEventListener('click',async()=>{send.disabled=true;msg.textContent='';try{const r=await fetch('/api/gift',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'create',...st,value:val()})});const j=await r.json().catch(()=>({}));
+if(r.ok&&j.id){LS.set('mls_gift_'+j.id,'1');location.href='/vale/'+j.id;return}
+msg.textContent=({telefone:'Confira o seu WhatsApp (com DDD).',valor:'O valor precisa ser entre R$ '+(j.min||50)+' e R$ '+(j.max||2000)+'.',espere:'Aguarde alguns segundos e tente de novo.'})[j.error]||'Não foi possível agora. Tente novamente.'}catch(e){msg.textContent='Sem conexão. Tente novamente.'}chk()});
+const inp=(l,k,o)=>[h('label',{for:'g'+k},l),h(o&&o.ta?'textarea':'input',{id:'g'+k,rows:o&&o.ta?3:null,maxlength:o&&o.max||60,type:o&&o.type||null,inputmode:o&&o.im||null,placeholder:o&&o.ph||'',on:{input:e=>{st[k]=e.target.value;chk()}}})];
+function draw(){box.replaceChildren(h('div',{class:'tag',style:'text-align:center'},'Vale-presente'),h('h1',{style:'font-size:30px;margin:6px 0 4px;text-align:center'},'Presenteie com um olhar lindo'),h('p',{class:'mini',style:'text-align:center;margin:0 0 16px'},'Sem validade · ela escolhe o melhor dia para agendar'),
+h('label',{},'O que você quer dar?'),h('div',{class:'chips'},[['tecnica','Uma técnica'],['valor','Um valor']].map(([k,l])=>h('button',{class:'chip'+(st.kind===k?' on':''),on:{click:()=>{st.kind=k;draw()}}},l))),
+st.kind==='tecnica'?h('div',{class:'chips'},models.map(m=>h('button',{class:'chip'+(st.modelId===m.id?' on':''),on:{click:()=>{st.modelId=m.id;draw()}}},m.name+' · '+R(m.apl)))):
+h('div',{},h('div',{class:'chips'},[100,150,200].map(v=>h('button',{class:'chip'+(Number(st.value)===v?' on':''),on:{click:()=>{st.value=String(v);draw()}}},R(v)))),h('input',{type:'number',inputmode:'decimal',min:50,placeholder:'Outro valor (mín. R$ 50)',value:st.value,on:{input:e=>{st.value=e.target.value;chk()}}}),h('p',{class:'mini'},'Ela escolhe a técnica na hora de agendar. Se a técnica custar mais, ela paga só a diferença.')),
+...inp('Nome da amiga presenteada','toName',{ph:'Como ela vai aparecer no vale'}),...inp('Mensagem para ela (opcional)','message',{ta:1,max:300,ph:'Ex.: Feliz Natal, amiga! 💕'}),
+h('div',{class:'h'},'Seus dados'),...inp('Seu nome','buyerName'),...inp('Seu WhatsApp (com DDD)','buyerPhone',{type:'tel',im:'tel',ph:'(93) 99999-9999'}),
+h('input',{type:'text',tabindex:'-1',autocomplete:'off','aria-hidden':'true',style:'position:absolute;left:-9999px;opacity:0',on:{input:e=>{st.website=e.target.value}}}),send,msg,
+h('p',{class:'mini',style:'text-align:center;margin-top:10px'},'Depois do Pix, envie o comprovante para a Marina pelo WhatsApp. Ela confirma e o vale fica pronto para você mandar à sua amiga.'));chk()}
+draw();w.append(box);return w}
+function valeView(box,g,pix,id,reload){const buyer=!!LS.get('mls_gift_'+id),link=ORIGIN+'/vale/'+id;
+if(g.status==='aguardando'){if(!buyer){box.replaceChildren(h('div',{style:'font-size:38px'},'🎁'),h('h2',{style:'font-size:26px;margin:8px 0'},'Seu presente está a caminho!'),h('p',{class:'mini'},'Este vale ainda aguarda a confirmação do pagamento. Abra este link de novo daqui a pouco.'));return}
+const code=pixPayload(pix.chave,pix.nome,pix.cidade,g.value,g.code);
+box.replaceChildren(h('div',{class:'tag'},'Pagamento do vale '+g.code),h('h2',{style:'font-size:28px;margin:6px 0 2px'},'Falta só o Pix 💕'),h('p',{class:'mini',style:'margin:0 0 12px'},gdesc(g)+' para '+g.toName),
+h('div',{style:'font:400 40px Lora,serif;margin:4px 0 10px'},R(g.value)),h('div',{style:'width:min(230px,66%);margin:0 auto'},qrEl(code,'QR Code do Pix')),
+h('p',{class:'mini',style:'margin:10px 0'},'Abra o app do seu banco → Pix → Ler QR Code ou "Pix copia e cola".'),
+h('div',{style:'display:grid;gap:10px'},h('button',{on:{click:()=>copy(code,'Código Pix copiado! Cole no app do seu banco.')}},'Copiar código Pix'),
+h('a',{class:'btn',style:'background:#25D366;color:#103b22',target:'_blank',rel:'noopener',href:wa(S.phone,'Oi, Marina! Fiz o Pix do vale-presente '+g.code+' ('+gdesc(g)+') de '+R(g.value)+' para '+g.toName+'. Segue o comprovante 👇')},'Enviar comprovante pelo WhatsApp'),
+h('button',{class:'alt',on:{click:reload}},'Já foi confirmado? Atualizar')),
+h('p',{class:'mini',style:'margin-top:12px'},'Chave Pix (celular): '+fone(pix.chave.replace('+',''))+' · '+pix.nome),h('p',{class:'mini'},'Guarde este link: assim que a Marina confirmar, ele vira o vale da '+first(g.toName)+'.'));return}
+if(g.status==='usado'||g.status==='cancelado'){box.replaceChildren(h('div',{style:'font-size:38px'},g.status==='usado'?'💕':'🤍'),h('h2',{style:'font-size:26px;margin:8px 0'},g.status==='usado'?'Vale já utilizado':'Vale cancelado'),h('p',{class:'mini'},g.status==='usado'?'Este presente já foi aproveitado em '+new Date(g.usedAt).toLocaleDateString('pt-BR')+'.':'Fale com a Marina para saber mais.'));return}
+/* vale ativo */
+const fst={name:g.toName,phone:''},fmsg=h('p',{class:'mini',role:'alert',style:'color:var(--rose)'}),fbtn=h('button',{style:'width:100%;margin-top:12px'},'Quero agendar');
+fbtn.addEventListener('click',async()=>{fbtn.disabled=true;try{const r=await fetch('/api/gift',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action:'claim',id,...fst})});const j=await r.json().catch(()=>({}));if(r.ok){LS.set('mls_vale_amiga_'+id,'1');reload();return}fmsg.textContent=j.error==='telefone'?'Confira o WhatsApp (com DDD).':'Não foi possível agora. Tente de novo.'}catch(e){fmsg.textContent='Sem conexão.'}fbtn.disabled=false});
+box.replaceChildren(h('div',{class:'tag'},'Vale-presente · '+g.code),h('div',{style:'font-size:40px;margin:10px 0 4px'},'🎁'),h('h1',{style:'font-size:32px;margin:0'},'Para '+g.toName),h('p',{class:'mini',style:'margin:4px 0 12px'},'com carinho, '+g.buyerName),
+g.message?h('p',{style:'font:italic 400 18px/1.5 Lora,serif;margin:0 0 14px'},'“'+g.message+'”'):'',h('div',{class:'rule',style:'width:36px;height:1px;background:var(--rose);margin:0 auto 14px;opacity:.5'}),
+h('div',{style:'font:400 22px Lora,serif'},gdesc(g)),g.item&&g.item.type==='tecnica'?'':h('p',{class:'mini'},'Você escolhe a técnica na hora de agendar.'),h('p',{class:'mini',style:'margin:2px 0 16px'},'Sem validade'),
+g.claimed?h('div',{style:'display:grid;gap:10px'},h('a',{class:'btn',style:'background:#25D366;color:#103b22',target:'_blank',rel:'noopener',href:wa(S.phone,'Oi, Marina! Sou '+(g.friendName||g.toName)+' e ganhei o vale-presente '+g.code+' ('+gdesc(g)+') 💝 Quero agendar meu horário!')},'Agendar pelo WhatsApp'),h('a',{class:'btn',style:'background:transparent;color:var(--ink);border:1.3px solid var(--ink)',href:'/'},'Ver as técnicas'),h('a',{class:'btn',style:'background:transparent;color:var(--ink);border:1.3px solid var(--ink)',href:'/fidelidade'},'Fazer meu cartão fidelidade')):
+h('div',{style:'text-align:left'},buyer?h('a',{class:'btn',style:'width:100%;text-align:center;background:var(--rose);margin-bottom:16px',target:'_blank',rel:'noopener',href:wa('','Oi, '+first(g.toName)+'! 🎁 Tenho um presente pra você: um vale para fazer seus cílios com a Marina Silveira 💕 Abre aqui: '+link)},'Enviar o vale para '+first(g.toName)):'',
+h('p',{style:'margin:0 0 4px;font-weight:500;text-align:center'},buyer?'Ou, se ela estiver com você:':'Confirme seus dados para agendar'),h('label',{},'Seu nome'),h('input',{value:fst.name,maxlength:60,on:{input:e=>{fst.name=e.target.value}}}),h('label',{},'Seu WhatsApp (com DDD)'),h('input',{type:'tel',inputmode:'tel',placeholder:'(93) 99999-9999',on:{input:e=>{fst.phone=e.target.value}}}),fbtn,fmsg))}
+/* ---- Área da Marina: vale-presente ---- */
+async function giftLoad(){try{const r=await fetch('/api/gift',{cache:'no-store',headers:{'x-pin':PIN}});if(!r.ok)throw new Error(r.status);GIFT.list=(await r.json()).gifts||[]}catch(e){alert('Não consegui carregar os vales.')}}
+const GST={aguardando:'Aguardando Pix',pago:'Ativo',usado:'Usado',cancelado:'Cancelado'};
+function giftAdmin(){const T=[['aguardando','Aguardando Pix'],['pago','Ativos'],['usado','Usados'],['todos','Todos']],L=GIFT.list.filter(g=>GIFT.tab==='todos'||g.status===GIFT.tab);
+return h('div',{},h('div',{class:'box'},h('div',{class:'h',style:'margin-top:0'},'Vale-presente'),h('p',{class:'mini',style:'margin:4px 0 0'},'Confira o Pix no app do banco antes de confirmar. Link para as clientes comprarem: '+ORIGIN.replace(/^https?:\/\//,'')+'/presente'),
+h('div',{class:'tabs'},T.map(([k,l])=>h('button',{class:'chip'+(GIFT.tab===k?' on':''),on:{click:()=>{GIFT.tab=k;render()}}},l+' ('+GIFT.list.filter(g=>k==='todos'||g.status===k).length+')'))),
+h('div',{class:'row',style:'gap:6px'},h('button',{class:'alt sm',on:{click:async()=>{await giftLoad();render()}}},'Atualizar'),h('button',{class:'alt sm',on:{click:()=>copy(ORIGIN+'/presente','Link do vale-presente copiado!')}},'Copiar link de compra'))),
+L.length?L.map(g=>h('button',{class:'cl',on:{click:()=>giftSheet(g)}},h('div',{style:'flex:1'},h('div',{style:'font-weight:500'},g.code+' · '+R(g.value)),h('div',{class:'mini'},g.buyerName+' → '+g.toName+' · '+gdesc(g)),h('div',{},h('span',{class:g.status==='aguardando'?'badge':'badge o'},GST[g.status]),g.friend?h('span',{class:'badge o'},'Amiga cadastrada'):'')),h('span',{class:'mini'},new Date(g.createdAt).toLocaleDateString('pt-BR')))):h('p',{class:'mini',style:'text-align:center;padding:20px'},'Nenhum vale nesta lista.'))}
+function giftSheet(g0){let g=g0;const ov=h('div',{class:'ov',on:{click:e=>{if(e.target===ov){ov.remove();render()}}}}),sh=h('div',{class:'sheet'});ov.append(sh);document.body.append(ov);const link=ORIGIN+'/vale/'+g.id;
+const act=async(a,ask)=>{if(!confirm(ask))return;const id=rid();for(let t=0;t<2;t++){try{const r=await fetch('/api/gift',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pin:PIN,action:a,id:g.id,rid:id})});const j=await r.json().catch(()=>({}));if(!r.ok){alert(j.error==='nada-para-desfazer'?'Nada para desfazer.':'Não consegui: '+(j.error||r.status));return}await giftLoad();g=GIFT.list.find(x=>x.id===g.id)||j.gift;draw();return}catch(e){if(t)alert('Sem conexão. Tente de novo (não vai duplicar).')}}};
+function draw(){sh.replaceChildren(h('div',{class:'tag'},'Vale '+g.code+' · '+GST[g.status]),h('h3',{style:'font-size:26px;margin:2px 0'},R(g.value)),h('p',{style:'margin:0'},gdesc(g)),
+h('p',{class:'mini'},'De: '+g.buyerName+' · '+fone(g.buyerPhone)),h('p',{class:'mini',style:'margin-top:-8px'},'Para: '+g.toName+(g.friend?' · cadastrada: '+g.friend.name+' · '+fone(g.friend.phone):' · ainda não se cadastrou')),g.message?h('p',{class:'mini',style:'font-style:italic'},'“'+g.message+'”'):'',
+h('div',{style:'display:grid;gap:8px;margin-top:10px'},
+g.status==='aguardando'?h('button',{on:{click:()=>act('pago','Confirmar que o Pix de '+R(g.value)+' de '+g.buyerName+' CAIU na sua conta?')}},'✔ Confirmar pagamento'):'',
+g.status==='pago'?h('button',{on:{click:()=>act('usado','Marcar o vale '+g.code+' como USADO (atendimento feito)?')}},'Marcar como usado'):'',
+g.status!=='aguardando'?h('a',{class:'btn',style:'background:#25D366;color:#103b22;text-align:center',target:'_blank',rel:'noopener',href:wa(g.buyerPhone,'Oi, '+first(g.buyerName)+'! Recebi seu Pix 💕 O vale-presente da '+first(g.toName)+' está pronto. É só enviar este link para ela: '+link)},'Avisar quem comprou'):h('a',{class:'btn',style:'background:transparent;color:var(--ink);border:1.3px solid var(--ink);text-align:center',target:'_blank',rel:'noopener',href:wa(g.buyerPhone,'Oi, '+first(g.buyerName)+'! Vi seu pedido de vale-presente ('+R(g.value)+'). Assim que o Pix cair eu confirmo por aqui 💕')},'Falar com quem comprou'),
+g.friend?h('a',{class:'btn',style:'background:transparent;color:var(--ink);border:1.3px solid var(--ink);text-align:center',target:'_blank',rel:'noopener',href:wa(g.friend.phone,'Oi, '+first(g.friend.name)+'! Aqui é a Marina 💕 Vamos agendar o seu vale-presente?')},'Falar com a amiga'):'',
+h('button',{class:'alt sm',on:{click:()=>copy(link,'Link do vale copiado!')}},'Copiar link do vale'),
+h('button',{class:'alt sm',on:{click:()=>act('undo','Desfazer a última ação deste vale?')}},'↶ Desfazer última ação'),
+g.status==='aguardando'||g.status==='pago'?h('button',{class:'alt sm',on:{click:()=>act('cancelado','CANCELAR o vale '+g.code+'?')}},'Cancelar vale'):''),
+h('div',{class:'h'},'Histórico'),...[...g.hist].reverse().map(x=>h('div',{class:'hist'},x.undone?h('s',{},x.type):x.type,h('span',{class:'mini'},' · '+new Date(x.at).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})))),
+h('div',{style:'text-align:center;margin-top:14px'},h('button',{class:'alt sm',on:{click:()=>{ov.remove();render()}}},'Fechar')))}draw()}
+/* ---- avisos no celular da Marina ---- */
+async function pushSetup(){const sheet=(...k)=>{const ov=h('div',{class:'ov',on:{click:e=>{if(e.target===ov)ov.remove()}}});ov.append(h('div',{class:'sheet'},h('h3',{style:'font-size:22px'},'🔔 Avisos no celular'),...k,h('button',{class:'alt',style:'width:100%;margin-top:12px',on:{click:()=>ov.remove()}},'Fechar')));document.body.append(ov)};
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
+return sheet(isIOS&&!standalone?h('ol',{style:'line-height:1.8;padding-left:20px'},h('li',{},'Abra o site no Safari.'),h('li',{},'Toque em Compartilhar (quadrado com a seta ↑).'),h('li',{},'Escolha "Adicionar à Tela de Início".'),h('li',{},'Abra o site pelo novo ícone, entre na Área da Marina e toque em 🔔 Avisos de novo.')):h('p',{},'Este navegador não aceita avisos. No iPhone, use o Safari e coloque o site na tela inicial (iOS 16.4 ou mais novo).'))}
+try{const perm=await Notification.requestPermission();if(perm!=='granted')return sheet(h('p',{},'Os avisos foram bloqueados. Libere em Ajustes → Notificações → Marina Lash e tente de novo.'));
+const reg=await navigator.serviceWorker.register('/sw.js');await navigator.serviceWorker.ready;const {key}=await (await fetch('/api/push')).json();
+const b64=k=>{const p='='.repeat((4-k.length%4)%4),r=atob((k+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+const sub=(await reg.pushManager.getSubscription())||(await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(key)}));
+const r=await fetch('/api/push',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pin:PIN,action:'subscribe',sub:sub.toJSON()})});if(!r.ok)throw new Error(r.status);
+sheet(h('p',{},'Pronto! Este celular vai receber avisos de: novo vale-presente, amiga cadastrada no vale, nova cliente no cartão fidelidade, nova avaliação e pedido de agendamento pelo site.'),h('p',{class:'mini'},'Deve chegar agora um aviso de teste.'))}catch(e){sheet(h('p',{},'Não consegui ativar: '+(e.message||e)))}}
+
 /* ===== início ===== */
 app.replaceChildren(h('p',{class:'sub',style:'margin-top:35vh'},'Carregando…'));
 (async()=>{try{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);const r=await fetch('/api/catalog',{cache:'no-store',signal:c.signal});clearTimeout(t);if(r.ok&&(r.headers.get('content-type')||'').includes('json')){API=true;const j=await r.json();if(j.data&&j.data.models)S=j.data;delete S.pin;await loadRev(false)}}catch(e){}render();
-if(ROUTE==='home'){if(OPEN_CODE)login();else if(QS.get('avaliar')&&API)rsheet()}})();
+if(ROUTE==='home'){if(OPEN_CODE||OPEN_VIEW)login();else if(QS.get('avaliar')&&API)rsheet()}})();
 </script></body></html>
