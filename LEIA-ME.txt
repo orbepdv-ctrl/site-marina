@@ -1,0 +1,17 @@
+SITE DA MARINA - versão 2 (com Cartão Fidelidade)
+
+Estrutura (não mude os nomes das pastas):
+  public/index.html              -> a página (catálogo, fidelidade, FAQ e Área da Marina)
+  public/img/ e public/js/       -> imagens leves e o gerador de QR Code
+  netlify/functions/*.mjs        -> o "cérebro" que guarda dados e fotos (Netlify Blobs)
+  netlify/functions/fid.mjs      -> REGRAS DO CARTÃO FIDELIDADE (bloco CFG no topo)
+  netlify.toml, package.json     -> configurações do Netlify
+
+Endereços novos:
+  /fidelidade        -> cadastro da cliente (pode mandar o link)
+  /fidelidade/qr     -> QR Code para imprimir e colocar na bancada
+  /c/CODIGO-SECRETO  -> cartão de cada cliente (link único)
+  /?avaliar=1        -> abre direto a tela de avaliação
+
+Não precisa de banco novo nem de variáveis de ambiente: tudo fica no
+Netlify Blobs, que o site já usava. A senha da Área da Marina continua a mesma.
